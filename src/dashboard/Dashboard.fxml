@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="dashboard.DashboardController">
+    <VBox spacing="10" AnchorPane.topAnchor="10" AnchorPane.bottomAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10">
+        <HBox spacing="10">
+            <Label text="API Endpoint:"/>
+            <TextField fx:id="apiEndpointField" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="setApiEndpointButton" text="Set Endpoint"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <ComboBox fx:id="regionComboBox" promptText="Select Region"/>
+            <ComboBox fx:id="modelComboBox" promptText="Select Model"/>
+            <Label text="Year Range:"/>
+            <Slider fx:id="yearStartSlider" min="2000" max="2025" value="2000"/>
+            <Slider fx:id="yearEndSlider" min="2000" max="2025" value="2025"/>
+            <Label fx:id="yearRangeLabel" text="2000 - 2025"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <Label fx:id="statusLabel" text="Status: Loading..."/>
+            <Button fx:id="resetButton" text="Reset Filters"/>
+            <Button fx:id="exportCSVButton" text="Export to CSV"/>
+        </HBox>
+
+        <HBox spacing="10" VBox.vgrow="ALWAYS">
+            <PieChart fx:id="pieChart"/>
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <StackedBarChart fx:id="stackedBarChart" VBox.vgrow="ALWAYS">
+                    <xAxis><CategoryAxis label="Region"/></xAxis>
+                    <yAxis><NumberAxis label="Sales Quantity"/></yAxis>
+                </StackedBarChart>
+                <TableView fx:id="dataTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="yearColumn" text="Year"/>
+                        <TableColumn fx:id="regionColumn" text="Region"/>
+                        <TableColumn fx:id="modelColumn" text="Model"/>
+                        <TableColumn fx:id="quantityColumn" text="Quantity"/>
+                        <TableColumn fx:id="quarterColumn" text="Quarter"/>
+                        <TableColumn fx:id="revenueColumn" text="Revenue"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </VBox>
+</AnchorPane>

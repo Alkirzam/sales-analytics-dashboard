@@ -1,0 +1,20 @@
+.root {
+    -fx-padding: 10;
+    -fx-font-family: Arial, sans-serif;
+}
+
+.button {
+    -fx-font-size: 14px;
+}
+
+.slider {
+    -fx-pref-width: 200px;
+}
+
+.table-view {
+    -fx-font-size: 12px;
+}
+
+.pie-chart, .stacked-bar-chart {
+    -fx-padding: 5;
+}
